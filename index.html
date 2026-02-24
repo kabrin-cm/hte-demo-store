@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Home Source | Premium Kitchen Appliances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --dark-2: #1a1a1a;
+  --dark-3: #222222;
+  --dark-4: #2a2a2a;
+  --gold: #FFC107;
+  --gold-hover: #FFD54F;
+  --gold-dark: #E5AC00;
+  --white: #ffffff;
+  --gray: #999999;
+  --light-gray: #cccccc;
+  --green: #4CAF50;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; transition: color 0.3s; }
+button { cursor: pointer; font-family: inherit; border: none; }
+img { max-width: 100%; display: block; }
+
+/* ========== ANNOUNCEMENT BAR ========== */
+.announcement-bar {
+  background: var(--gold);
+  color: var(--black);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ========== HEADER ========== */
+.header {
+  background: var(--dark);
+  border-bottom: 1px solid var(--dark-3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: box-shadow 0.3s, background 0.3s;
+}
+.header.scrolled {
+  background: rgba(17,17,17,0.97);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+.logo span { color: var(--gold); }
+.nav { display: flex; gap: 28px; }
+.nav a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--light-gray);
+  letter-spacing: 0.3px;
+  position: relative;
+  padding: 4px 0;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.nav a:hover { color: var(--white); }
+.nav a:hover::after { width: 100%; }
+.header-icons { display: flex; gap: 20px; align-items: center; }
+.header-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.3s;
+  position: relative;
+}
+.header-icon:hover { background: var(--dark-3); }
+.header-icon svg { width: 20px; height: 20px; stroke: var(--white); fill: none; stroke-width: 1.8; }
+.cart-count {
+  position: absolute;
+  top: 2px; right: 2px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 10px;
+  font-weight: 700;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-toggle { display: none; background: none; padding: 8px; }
+.mobile-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  margin: 5px 0;
+  transition: 0.3s;
+}
+
+/* ========== HERO ========== */
+.hero {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #16213e 60%, #0f3460 100%);
+}
+.hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 50%, rgba(255,193,7,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(255,193,7,0.04) 0%, transparent 50%);
+}
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  width: 100%;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,193,7,0.15);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 8px 20px;
+  border-radius: 30px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255,193,7,0.3);
+}
+.hero h1 {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.08;
+  max-width: 650px;
+  margin-bottom: 20px;
+  letter-spacing: -1.5px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+.hero p {
+  font-size: 18px;
+  color: var(--gray);
+  max-width: 500px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  border: 2px solid var(--gold);
+}
+.btn-gold:hover {
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255,193,7,0.3);
+}
+.btn-gold svg { width: 16px; height: 16px; stroke: var(--black); fill: none; stroke-width: 2.5; }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+.btn-outline:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.05);
+}
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-visual {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255,193,7,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* ========== SECTIONS SHARED ========== */
+.section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-header h2 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+.section-header p {
+  font-size: 16px;
+  color: var(--gray);
+  max-width: 550px;
+  margin: 0 auto;
+}
+.section-header .accent-line {
+  width: 50px;
+  height: 3px;
+  background: var(--gold);
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+/* ========== CATEGORIES ========== */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.category-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  group: true;
+}
+.category-card .card-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.5s;
+}
+.category-card:hover .card-bg { transform: scale(1.05); }
+.category-card:nth-child(1) .card-bg { background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%); }
+.category-card:nth-child(2) .card-bg { background: linear-gradient(135deg, #1a2a1a 0%, #1b3d2e 100%); }
+.category-card:nth-child(3) .card-bg { background: linear-gradient(135deg, #2a1a1a 0%, #3d1b1b 100%); }
+.category-card:nth-child(4) .card-bg { background: linear-gradient(135deg, #1a1a2e 0%, #1b2d4e 100%); }
+.category-card:nth-child(5) .card-bg { background: linear-gradient(135deg, #2a2a1a 0%, #3d3d1b 100%); }
+.category-card:nth-child(6) .card-bg { background: linear-gradient(135deg, #1a2a2a 0%, #1b3d3d 100%); }
+.category-card .card-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  font-size: 48px;
+  opacity: 0.5;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.category-card:hover .card-icon { opacity: 0.7; transform: translate(-50%, -65%); }
+.category-card .card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+.category-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.category-card .shop-link {
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.3s;
+}
+.category-card:hover .shop-link { gap: 12px; }
+
+/* ========== PRODUCTS ========== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.product-card {
+  background: var(--dark);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--dark-3);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  border-color: var(--dark-4);
+}
+.product-img {
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+}
+.product-img .img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  transition: transform 0.5s;
+}
+.product-card:hover .img-placeholder { transform: scale(1.05); }
+.product-img .badge-sale {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #e53935;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.product-img .badge-hot {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.product-info { padding: 20px; }
+.product-brand {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+.product-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+.rating-text { font-size: 12px; color: var(--gray); }
+.product-pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.price-current {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+}
+.price-original {
+  font-size: 14px;
+  color: var(--gray);
+  text-decoration: line-through;
+}
+.price-save {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+}
+.btn-add-cart {
+  width: 100%;
+  background: var(--dark-3);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  border: 1px solid var(--dark-4);
+}
+.btn-add-cart:hover {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+/* ========== TRUST BAR ========== */
+.trust-bar {
+  background: var(--dark);
+  border-top: 1px solid var(--dark-3);
+  border-bottom: 1px solid var(--dark-3);
+}
+.trust-bar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.trust-item {
+  text-align: center;
+  padding: 20px;
+}
+.trust-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  background: rgba(255,193,7,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trust-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+.trust-item h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.trust-item p {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+/* ========== COLLECTION BANNER ========== */
+.collection-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #1a1a2e 100%);
+}
+.collection-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 100px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+.collection-text { max-width: 550px; }
+.collection-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+.collection-text h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+.collection-text p {
+  font-size: 16px;
+  color: var(--gray);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+.collection-accent {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 500px;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(255,193,7,0.06) 0%, transparent 70%);
+}
+.collection-grid-art {
+  width: 300px;
+  height: 300px;
+  position: relative;
+  flex-shrink: 0;
+}
+.collection-grid-art .art-box {
+  position: absolute;
+  border-radius: 12px;
+  border: 1px solid rgba(255,193,7,0.15);
+}
+.art-box:nth-child(1) { width: 180px; height: 180px; top: 0; right: 0; background: linear-gradient(135deg, rgba(255,193,7,0.08), transparent); }
+.art-box:nth-child(2) { width: 140px; height: 140px; bottom: 0; left: 0; background: linear-gradient(135deg, rgba(255,193,7,0.05), transparent); }
+.art-box:nth-child(3) { width: 100px; height: 100px; top: 60px; left: 60px; background: rgba(255,193,7,0.1); }
+
+/* ========== REVIEWS ========== */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.review-card {
+  background: var(--dark);
+  border: 1px solid var(--dark-3);
+  border-radius: 12px;
+  padding: 32px;
+  transition: border-color 0.3s;
+}
+.review-card:hover { border-color: var(--dark-4); }
+.review-stars {
+  color: var(--gold);
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.review-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--light-gray);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dark-3), var(--dark-4));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.review-meta h5 { font-size: 14px; font-weight: 700; }
+.review-meta .verified {
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.review-product {
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+/* ========== NEWSLETTER ========== */
+.newsletter {
+  background: var(--dark);
+  border-top: 1px solid var(--dark-3);
+  border-bottom: 1px solid var(--dark-3);
+}
+.newsletter-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: center;
+}
+.newsletter-inner h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.newsletter-inner p {
+  font-size: 15px;
+  color: var(--gray);
+  margin-bottom: 32px;
+}
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.newsletter-form input {
+  flex: 1;
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  border-radius: 6px;
+  padding: 14px 20px;
+  font-size: 14px;
+  color: var(--white);
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.newsletter-form input::placeholder { color: var(--gray); }
+.newsletter-form input:focus { border-color: var(--gold); }
+.newsletter-form button {
+  background: var(--gold);
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.newsletter-form button:hover {
+  background: var(--gold-hover);
+  transform: translateY(-1px);
+}
+.newsletter-legal {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 14px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--dark);
+  border-top: 1px solid var(--dark-3);
+  padding: 60px 24px 0;
+}
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+.footer-brand .logo { margin-bottom: 16px; font-size: 20px; }
+.footer-brand p {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  max-width: 280px;
+}
+.footer-social { display: flex; gap: 10px; }
+.footer-social a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--dark-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+  font-size: 14px;
+}
+.footer-social a:hover { background: var(--gold); color: var(--black); }
+.footer-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a {
+  font-size: 14px;
+  color: var(--gray);
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 0;
+  border-top: 1px solid var(--dark-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-copy { font-size: 13px; color: var(--gray); }
+.footer-payments {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.payment-icon {
+  background: var(--dark-3);
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--light-gray);
+  letter-spacing: 0.5px;
+}
+
+/* ========== ANIMATIONS ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .hero h1 { font-size: 44px; }
+  .nav { gap: 16px; }
+  .nav a { font-size: 13px; }
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .collection-grid-art { width: 220px; height: 220px; }
+  .footer-inner { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .mobile-toggle { display: block; }
+  .hero { min-height: 500px; }
+  .hero h1 { font-size: 36px; }
+  .hero p { font-size: 16px; }
+  .hero-visual { display: none; }
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust-bar-inner { grid-template-columns: repeat(2, 1fr); }
+  .collection-inner { flex-direction: column; text-align: center; }
+  .collection-text h2 { font-size: 32px; }
+  .collection-grid-art { display: none; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .newsletter-form { flex-direction: column; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .section { padding: 60px 16px; }
+  .section-header h2 { font-size: 28px; }
+
+  /* Mobile nav overlay */
+  .nav.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,10,10,0.98);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .nav.mobile-open a { font-size: 22px; }
+  .nav-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 28px;
+    color: var(--white);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner { height: 60px; }
+  .logo { font-size: 18px; }
+  .hero h1 { font-size: 30px; }
+  .categories-grid { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-info { padding: 14px; }
+  .product-title { font-size: 13px; }
+  .price-current { font-size: 18px; }
+  .trust-bar-inner { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .trust-item { padding: 12px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 24px; }
+  .btn-gold { padding: 14px 28px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar">
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -2px; margin-right: 6px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+  Fast, Free Shipping on All Orders &mdash; No Minimum Required
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">Premium<span>Home</span>Source</a>
+    <nav class="nav" id="mainNav">
+      <a href="#">Package Deals</a>
+      <a href="#">Ranges</a>
+      <a href="#">Range Hoods</a>
+      <a href="#">Refrigerators</a>
+      <a href="#">Dishwashers</a>
+      <a href="#" style="color: var(--gold);">Sale</a>
+    </nav>
+    <div class="header-icons">
+      <a href="#" class="header-icon" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </a>
+      <a href="#" class="header-icon" aria-label="Account">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="#" class="header-icon" aria-label="Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-visual"></div>
+  <div class="hero-content">
+    <div class="reveal">
+      <span class="hero-badge">Limited Time Offer</span>
+      <h1>Up to 40% Off <em>Premium</em> Kitchen Appliances</h1>
+      <p>Professional-grade ranges, range hoods, refrigerators, and more from the brands you trust. Free shipping on every order.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn-gold">
+          Shop Now
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#categories" class="btn-outline">View Collections</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item reveal">
+      <div class="trust-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <h4>Free Shipping</h4>
+      <p>On every order, no minimum</p>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      </div>
+      <h4>Price Match Guarantee</h4>
+      <p>Found it lower? We'll match it</p>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <h4>5-Star Reviews</h4>
+      <p>Thousands of happy customers</p>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <h4>Expert Support</h4>
+      <p>Real humans, real answers</p>
+    </div>
+  </div>
+</div>
+
+<!-- Categories -->
+<section class="section" id="categories">
+  <div class="section-header reveal">
+    <h2>Shop by Category</h2>
+    <p>Everything you need to build your dream kitchen, from professional ranges to whisper-quiet dishwashers.</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="categories-grid">
+    <a href="#" class="category-card reveal">
+      <div class="card-bg"></div>
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.6)" stroke-width="1"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="12" y1="2" x2="12" y2="10"/></svg>
+      </div>
+      <div class="card-overlay">
+        <h3>Package Deals</h3>
+        <span class="shop-link">Shop Now <span>&rarr;</span></span>
+      </div>
+    </a>
+    <a href="#" class="category-card reveal">
+      <div class="card-bg"></div>
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.6)" stroke-width="1"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 3v3M16 3v3M8 13h2M14 13h2"/></svg>
+      </div>
+      <div class="card-overlay">
+        <h3>Gas Ranges</h3>
+        <span class="shop-link">Shop Now <span>&rarr;</span></span>
+      </div>
+    </a>
+    <a href="#" class="category-card reveal">
+      <div class="card-bg"></div>
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.6)" stroke-width="1"><path d="M4 20h16M6 20V8l6-4 6 4v12"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+      </div>
+      <div class="card-overlay">
+        <h3>Range Hoods</h3>
+        <span class="shop-link">Shop Now <span>&rarr;</span></span>
+      </div>
+    </a>
+    <a href="#" class="category-card reveal">
+      <div class="card-bg"></div>
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.6)" stroke-width="1"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="12" cy="17" r="1"/></svg>
+      </div>
+      <div class="card-overlay">
+        <h3>Refrigerators</h3>
+        <span class="shop-link">Shop Now <span>&rarr;</span></span>
+      </div>
+    </a>
+    <a href="#" class="category-card reveal">
+      <div class="card-bg"></div>
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.6)" stroke-width="1"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="14" r="1.5"/><circle cx="16" cy="14" r="1.5"/></svg>
+      </div>
+      <div class="card-overlay">
+        <h3>Dishwashers</h3>
+        <span class="shop-link">Shop Now <span>&rarr;</span></span>
+      </div>
+    </a>
+    <a href="#" class="category-card reveal">
+      <div class="card-bg"></div>
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.6)" stroke-width="1"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="7" y2="3"/></svg>
+      </div>
+      <div class="card-overlay">
+        <h3>Microwaves</h3>
+        <span class="shop-link">Shop Now <span>&rarr;</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="section" id="products">
+  <div class="section-header reveal">
+    <h2>Best Sellers</h2>
+    <p>Our most popular appliances, chosen by thousands of homeowners and professional chefs.</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="products-grid" id="productGrid">
+    <!-- Products injected by JS -->
+  </div>
+</section>
+
+<!-- Collection Banner -->
+<section class="collection-banner">
+  <div class="collection-accent"></div>
+  <div class="collection-inner">
+    <div class="collection-text reveal">
+      <div class="collection-tag">Featured Collection</div>
+      <h2>The ZLINE Kitchen Collection</h2>
+      <p>Handcrafted Italian design meets professional performance. Explore our curated selection of ZLINE's most coveted kitchen appliances, built to last a lifetime.</p>
+      <a href="#" class="btn-gold">
+        Explore Collection
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="collection-grid-art reveal">
+      <div class="art-box"></div>
+      <div class="art-box"></div>
+      <div class="art-box"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="section">
+  <div class="section-header reveal">
+    <h2>What Our Customers Say</h2>
+    <p>Real reviews from real homeowners who transformed their kitchens.</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"The ZLINE 48-inch range completely transformed our kitchen. The build quality is outstanding and it performs just as well as commercial units costing three times the price. Delivery was fast and the customer service team was incredibly helpful."</p>
+      <div class="review-author">
+        <div class="review-avatar">MR</div>
+        <div class="review-meta">
+          <h5>Michael R.</h5>
+          <span class="verified">&#10003; Verified Buyer</span>
+          <span class="review-product">Purchased: ZLINE 48" Gas Range</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"Best price I found anywhere for the THOR Kitchen package deal. Saved over $2,000 compared to our local appliance store. Everything arrived in perfect condition and the installation guides made it simple."</p>
+      <div class="review-author">
+        <div class="review-avatar">SL</div>
+        <div class="review-meta">
+          <h5>Sarah L.</h5>
+          <span class="verified">&#10003; Verified Buyer</span>
+          <span class="review-product">Purchased: THOR Kitchen 4-Piece Package</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"The French door refrigerator is stunning. Sleek stainless steel finish, quiet operation, and so much storage space. Premium Home Source had the best deal and their team answered all my questions before I ordered."</p>
+      <div class="review-author">
+        <div class="review-avatar">DJ</div>
+        <div class="review-meta">
+          <h5>David J.</h5>
+          <span class="verified">&#10003; Verified Buyer</span>
+          <span class="review-product">Purchased: ZLINE 36" French Door Refrigerator</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="newsletter-inner reveal">
+    <h2>Join Our VIP List</h2>
+    <p>Get exclusive deals, early access to sales, and insider tips for building your dream kitchen.</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed!'; this.querySelector('button').style.background='#4CAF50';">
+      <input type="email" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="newsletter-legal">No spam, ever. Unsubscribe anytime. We respect your inbox.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Premium<span style="color: var(--gold);">Home</span>Source</div>
+      <p>Your trusted source for premium kitchen appliances at unbeatable prices. Professional-grade quality, delivered to your door.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">in</a>
+        <a href="#" aria-label="Twitter">X</a>
+        <a href="#" aria-label="YouTube">YT</a>
+        <a href="#" aria-label="Pinterest">P</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Package Deals</a></li>
+        <li><a href="#">Gas Ranges</a></li>
+        <li><a href="#">Range Hoods</a></li>
+        <li><a href="#">Refrigerators</a></li>
+        <li><a href="#">Dishwashers</a></li>
+        <li><a href="#">Microwaves</a></li>
+        <li><a href="#" style="color: var(--gold);">Sale Items</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a href="#">Shipping Information</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Order Tracking</a></li>
+        <li><a href="#">Warranty</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Customer Reviews</a></li>
+        <li><a href="#">B2B Program</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2026 Premium Home Source. All rights reserved.</p>
+    <div class="footer-payments">
+      <span class="payment-icon">VISA</span>
+      <span class="payment-icon">MC</span>
+      <span class="payment-icon">AMEX</span>
+      <span class="payment-icon">PAYPAL</span>
+      <span class="payment-icon">AFFIRM</span>
+      <span class="payment-icon">APPLE PAY</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Product Data
+const products = [
+  {
+    brand: "ZLINE",
+    title: '48" Professional Dual Fuel Gas Range',
+    originalPrice: 4299,
+    salePrice: 2899,
+    rating: 4.8,
+    reviews: 234,
+    badge: "sale",
+    hot: true,
+    gradient: "linear-gradient(145deg, #1a1a2e 0%, #2d1b4e 50%, #1a1a2e 100%)",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.35)" stroke-width="0.8"><rect x="3" y="6" width="18" height="15" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="8" cy="9" r="1"/><circle cx="12" cy="9" r="1"/><circle cx="16" cy="9" r="1"/></svg>'
+  },
+  {
+    brand: "THOR Kitchen",
+    title: '36" Under Cabinet Range Hood - Stainless Steel',
+    originalPrice: 899,
+    salePrice: 649,
+    rating: 4.7,
+    reviews: 189,
+    badge: "sale",
+    gradient: "linear-gradient(145deg, #1a2a1a 0%, #1b3d2e 50%, #1a2a1a 100%)",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.35)" stroke-width="0.8"><path d="M4 20h16M6 20V8l6-4 6 4v12"/><line x1="12" y1="12" x2="12" y2="16"/></svg>'
+  },
+  {
+    brand: "ZLINE",
+    title: '36" French Door Refrigerator - Counter Depth',
+    originalPrice: 2999,
+    salePrice: 2199,
+    rating: 4.9,
+    reviews: 312,
+    badge: "sale",
+    hot: true,
+    gradient: "linear-gradient(145deg, #1a1a2e 0%, #1b2d4e 50%, #1a1a2e 100%)",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.35)" stroke-width="0.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="12" y1="2" x2="12" y2="12"/><circle cx="12" cy="17" r="1"/></svg>'
+  },
+  {
+    brand: "FORNO",
+    title: '30" Professional Gas Range - Matte Black',
+    originalPrice: 2199,
+    salePrice: 1499,
+    rating: 4.6,
+    reviews: 156,
+    badge: "sale",
+    gradient: "linear-gradient(145deg, #2a1a1a 0%, #3d1b1b 50%, #2a1a1a 100%)",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.35)" stroke-width="0.8"><rect x="3" y="6" width="18" height="15" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/></svg>'
+  },
+  {
+    brand: "Cosmo",
+    title: '36" Ducted Range Hood - Brushed Stainless',
+    originalPrice: 599,
+    salePrice: 399,
+    rating: 4.5,
+    reviews: 203,
+    badge: "sale",
+    gradient: "linear-gradient(145deg, #2a2a1a 0%, #3d3d1b 50%, #2a2a1a 100%)",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.35)" stroke-width="0.8"><path d="M4 20h16M6 20V8l6-4 6 4v12"/><line x1="10" y1="14" x2="14" y2="14"/></svg>'
+  },
+  {
+    brand: "THOR Kitchen",
+    title: '24" Built-In Dishwasher - Top Control',
+    originalPrice: 999,
+    salePrice: 749,
+    rating: 4.7,
+    reviews: 178,
+    badge: "sale",
+    gradient: "linear-gradient(145deg, #1a2a2a 0%, #1b3d3d 50%, #1a2a2a 100%)",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.35)" stroke-width="0.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="9" cy="14" r="2"/><circle cx="15" cy="14" r="2"/></svg>'
+  },
+  {
+    brand: "ZLINE",
+    title: '30" Microwave Drawer - Stainless Steel',
+    originalPrice: 1499,
+    salePrice: 1099,
+    rating: 4.8,
+    reviews: 145,
+    badge: "sale",
+    gradient: "linear-gradient(145deg, #1a1a2e 0%, #2e1a2e 50%, #1a1a2e 100%)",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.35)" stroke-width="0.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="8" y2="3"/></svg>'
+  },
+  {
+    brand: "ZLINE",
+    title: '4-Piece Kitchen Package - Range, Hood, Fridge, DW',
+    originalPrice: 8999,
+    salePrice: 5999,
+    rating: 4.9,
+    reviews: 89,
+    badge: "sale",
+    hot: true,
+    gradient: "linear-gradient(145deg, #1a1a1a 0%, #2a1a2e 30%, #1b2d4e 70%, #1a2a1a 100%)",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,193,7,0.35)" stroke-width="0.8"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>'
+  }
+];
+
+function generateStars(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  let stars = '';
+  for (let i = 0; i < full; i++) stars += '&#9733;';
+  if (half) stars += '&#9733;';
+  return stars;
+}
+
+function formatPrice(n) {
+  return n.toLocaleString('en-US');
+}
+
+function calcSavings(orig, sale) {
+  return Math.round(((orig - sale) / orig) * 100);
+}
+
+const grid = document.getElementById('productGrid');
+products.forEach((p, i) => {
+  const savings = calcSavings(p.originalPrice, p.salePrice);
+  const card = document.createElement('div');
+  card.className = 'product-card reveal';
+  card.innerHTML = `
+    <div class="product-img">
+      <div class="img-placeholder" style="background: ${p.gradient}">
+        ${p.icon}
+      </div>
+      <span class="badge-sale">Save ${savings}%</span>
+      ${p.hot ? '<span class="badge-hot">Best Seller</span>' : ''}
+    </div>
+    <div class="product-info">
+      <div class="product-brand">${p.brand}</div>
+      <div class="product-title">${p.title}</div>
+      <div class="product-rating">
+        <span class="stars">${generateStars(p.rating)}</span>
+        <span class="rating-text">${p.rating} (${p.reviews})</span>
+      </div>
+      <div class="product-pricing">
+        <span class="price-current">$${formatPrice(p.salePrice)}</span>
+        <span class="price-original">$${formatPrice(p.originalPrice)}</span>
+        <span class="price-save">Save $${formatPrice(p.originalPrice - p.salePrice)}</span>
+      </div>
+      <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart</button>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+// Add to cart functionality
+let cartCount = 0;
+function addToCart(btn) {
+  cartCount++;
+  document.querySelector('.cart-count').textContent = cartCount;
+  btn.textContent = 'Added!';
+  btn.style.background = '#4CAF50';
+  btn.style.borderColor = '#4CAF50';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.textContent = 'Add to Cart';
+    btn.style.background = '';
+    btn.style.borderColor = '';
+    btn.style.color = '';
+  }, 1500);
+}
+
+// Sticky header scroll effect
+const header = document.getElementById('header');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+// Mobile nav toggle
+const mobileToggle = document.getElementById('mobileToggle');
+const mainNav = document.getElementById('mainNav');
+mobileToggle.addEventListener('click', () => {
+  mainNav.classList.toggle('mobile-open');
+  if (mainNav.classList.contains('mobile-open')) {
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'nav-close';
+    closeBtn.innerHTML = '&times;';
+    closeBtn.onclick = () => mainNav.classList.remove('mobile-open');
+    mainNav.prepend(closeBtn);
+  }
+});
+
+// Intersection Observer for reveal animations
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      // Stagger animations within the same parent
+      const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+      let delay = 0;
+      siblings.forEach((sibling, i) => {
+        if (sibling === entry.target) delay = i * 80;
+      });
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, delay);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealElements.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
